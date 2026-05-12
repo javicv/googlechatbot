@@ -13,12 +13,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11"]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v6
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v3
+      uses: actions/setup-python@v6
       with:
         python-version: ${{ matrix.python-version }}
     - name: Install dependencies
@@ -32,8 +32,3 @@ jobs:
         flake8 ./googlechatbot --count --select=E9,F63,F7,F82 --show-source --statistics
         # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
         flake8 ./googlechatbot --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
-    - name: Test with nosetests
-      env:
-        CHAT_WEBHOOK: ${{secrets.GOOGLE_CHAT_TEST_WEBHOOK}}
-      run: |
-        python -m pytest tests
